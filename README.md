@@ -66,6 +66,9 @@ More description could be found [here](https://github.com/ioBroker/ioBroker.s7/b
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
+
 ### 3.0.3 (2026-10-13)
 * (@GermanBluefox) IMPORTANT: js-controller 6.0.11+ and admin 7.6.17+ are required
 * (@GermanBluefox) Set `nogit` flag as the build directory is not committed
