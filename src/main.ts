@@ -209,14 +209,17 @@ export class S7Adapter extends Adapter {
             let ids = Object.keys(this.sendBuffer);
             while (ids.length) {
                 const id = ids[0];
+                // take the value and remove it from the buffer before writing,
+                // so a new value that arrives during the write is not lost
+                const value = this.sendBuffer[id];
+                delete this.sendBuffer[id];
                 try {
-                    await this.sendValue(id);
+                    await this.sendValue(id, value);
                 } catch (error) {
                     this.log.error(
                         `DB write error for ${id}: Code #${error instanceof S7Error ? formatError(error.code) : (error as Error).toString()}`,
                     );
                 }
-                delete this.sendBuffer[id];
                 ids = Object.keys(this.sendBuffer);
             }
         } finally {
@@ -338,8 +341,8 @@ export class S7Adapter extends Adapter {
         return buf;
     }
 
-    /** Write one value of the send buffer into the PLC */
-    private sendValue(id: string): Promise<void> {
+    /** Write one value, taken from the send buffer, into the PLC */
+    private sendValue(id: string, value: ioBroker.StateValue): Promise<void> {
         const s7client = this.s7client;
         if (!s7client) {
             return Promise.reject(new Error('s7client not exists'));
@@ -351,7 +354,7 @@ export class S7Adapter extends Adapter {
             return Promise.reject(new Error(`Object ${id} is unknown`));
         }
 
-        const buf = this.encodeValue(native.type, this.sendBuffer[id], native.len);
+        const buf = this.encodeValue(native.type, value, native.len);
         if (!buf) {
             return Promise.reject(new Error(`Unsupported type ${native.type}`));
         }
