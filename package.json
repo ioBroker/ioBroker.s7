@@ -40,7 +40,7 @@
   "dependencies": {
     "node-snap7": "^1.0.9",
     "iconv-lite": "^0.7.3",
-    "@iobroker/adapter-core": "^3.4.3"
+    "@iobroker/adapter-core": "^3.5.0"
   },
   "devDependencies": {
     "@alcalzone/release-script": "^5.2.1",
