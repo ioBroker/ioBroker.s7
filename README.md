@@ -67,6 +67,7 @@ More description could be found [here](https://github.com/ioBroker/ioBroker.s7/b
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 * (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
 
 ### 3.0.3 (2026-10-13)
