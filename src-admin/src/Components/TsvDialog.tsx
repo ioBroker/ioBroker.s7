@@ -8,6 +8,7 @@ import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, B
 import { Clear as ClearIcon, Save as SaveIcon, FileCopy as FileCopyIcon } from '@mui/icons-material';
 
 import { Utils, I18n } from '@iobroker/gui-components';
+import { resolveRoomId } from './resolveRoomId';
 import type { DBEntry } from '../types';
 
 const styles: Record<string, React.CSSProperties> = {
@@ -34,6 +35,7 @@ interface TsvDialogProps {
         formulaDisabled?: boolean;
     }[];
     data: DBEntry[];
+    rooms: Record<string, ioBroker.EnumObject>;
     showSnackbar: (
         text: React.JSX.Element | string,
         options?: { variant: 'error' | 'success' | 'info' | 'warning' },
@@ -90,6 +92,19 @@ export default function TsvDialog(props: TsvDialogProps): React.JSX.Element {
                 }
                 if (props.fields[index].type === 'checkbox') {
                     (item as Record<string, any>)[props.fields[index].name] = itemValues[index] === 'true';
+                } else if (props.fields[index].type === 'rooms') {
+                    const roomId = resolveRoomId(props.rooms, itemValues[index]);
+                    if (roomId === null) {
+                        errors.push(
+                            <>
+                                Value <i>{itemValues[index]}</i> is unknown or not unique for field{' '}
+                                <i>{props.fields[index].name}</i> in position <i>{itemIndex + 1}</i>!
+                            </>,
+                        );
+                        success = false;
+                    } else {
+                        (item as Record<string, any>)[props.fields[index].name] = roomId;
+                    }
                 } else {
                     (item as Record<string, any>)[props.fields[index].name] = itemValues[index];
                 }
