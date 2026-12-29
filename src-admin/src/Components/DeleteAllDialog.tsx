@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Button } from '@mui/material';
 
 import { Delete as DeleteIcon, Clear as ClearIcon } from '@mui/icons-material';

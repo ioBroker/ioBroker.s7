@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 
 import { tsv2json, json2tsv } from 'tsv-json';
 import AceEditor from 'react-ace';
