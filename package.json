@@ -52,7 +52,7 @@
     "@types/node": "^22.20.8",
     "axios": "^1.23.0",
     "nan": "2.30.0",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.2"
   },
   "bugs": {
     "url": "https://github.com/ioBroker/ioBroker.s7/issues"
