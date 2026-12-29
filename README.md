@@ -66,7 +66,7 @@ More description could be found [here](https://github.com/ioBroker/ioBroker.s7/b
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.0.4 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 * (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
 
@@ -85,10 +85,6 @@ More description could be found [here](https://github.com/ioBroker/ioBroker.s7/b
 ### 1.5.0 (2025-08-25)
 * (Apollon77) Dependency updates
 * (bluefox) GUI was moved to vite
-
-### 1.4.4 (2025-08-16)
-* (Apollon77) Ensures that the adapter works with node.js 22.x and 24.x
-* (bluefox) Updated GUI packages
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

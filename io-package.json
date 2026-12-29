@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "s7",
-    "version": "3.0.3",
+    "version": "3.0.4",
     "news": {
+      "3.0.4": {
+        "en": "Sentry no longer sends a session on every page load of the settings, only errors are reported\nThe selected tab in the settings is visible again with the modern light theme of admin",
+        "de": "Sentry sendet nicht mehr bei jedem Laden der Einstellungen eine Sitzung, es werden nur noch Fehler gemeldet\nDer ausgewählte Reiter in den Einstellungen ist mit dem modernen hellen Design von admin wieder sichtbar",
+        "ru": "Sentry больше не отправляет сессию при каждой загрузке страницы настроек, сообщается только об ошибках\nВыбранная вкладка в настройках снова видна в современной светлой теме admin",
+        "pt": "O Sentry já não envia uma sessão a cada carregamento da página de configurações, apenas os erros são comunicados\nO separador selecionado nas configurações volta a ser visível com o tema claro moderno do admin",
+        "nl": "Sentry stuurt niet meer bij elke keer laden van de instellingen een sessie, alleen fouten worden gemeld\nHet geselecteerde tabblad in de instellingen is weer zichtbaar met het moderne lichte thema van admin",
+        "fr": "Sentry n'envoie plus de session à chaque chargement de la page des paramètres, seules les erreurs sont signalées\nL'onglet sélectionné dans les paramètres est de nouveau visible avec le thème clair moderne d'admin",
+        "it": "Sentry non invia più una sessione a ogni caricamento della pagina delle impostazioni, vengono segnalati solo gli errori\nLa scheda selezionata nelle impostazioni è di nuovo visibile con il tema chiaro moderno di admin",
+        "es": "Sentry ya no envía una sesión en cada carga de la página de configuración, solo se notifican los errores\nLa pestaña seleccionada en la configuración vuelve a ser visible con el tema claro moderno de admin",
+        "pl": "Sentry nie wysyła już sesji przy każdym wczytaniu strony ustawień, zgłaszane są tylko błędy\nWybrana karta w ustawieniach jest znowu widoczna w nowoczesnym jasnym motywie admin",
+        "uk": "Sentry більше не надсилає сесію під час кожного завантаження сторінки налаштувань, повідомляється лише про помилки\nВибрана вкладка в налаштуваннях знову видима в сучасній світлій темі admin",
+        "zh-cn": "Sentry 不再在每次加载设置页面时发送会话，仅报告错误\n在 admin 的现代浅色主题下，设置中选中的标签页重新可见"
+      },
       "3.0.3": {
         "en": "IMPORTANT: js-controller 6.0.11+ and admin 7.6.17+ are required\nSet `nogit` flag as the build directory is not committed",
         "de": "WICHTIG: js-controller 6.0.11+ und admin 7.6.17+ sind nötig\nFlag `nogit`, da das Build-Verzeichnis nicht aktiviert ist",
@@ -80,19 +93,6 @@
         "pl": "Naprawiono błąd przetwarzania numeru REAL",
         "uk": "Виправлення помилки пароля",
         "zh-cn": "修正真实数字解析错误"
-      },
-      "1.4.2": {
-        "en": "IMPORTANT: Node.js 16+ is required to run this version!\nUpdate dependencies to make adapter work with Node.js 20+",
-        "de": "WICHTIG: Node.js 16+ muss diese Version ausführen!\nAktualisieren Sie Abhängigkeiten, um Adapter mit Node.js 20+ zu arbeiten",
-        "ru": "ВАЖНО: Node.js 16+ требуется для запуска этой версии!\nОбновить зависимости, чтобы сделать адаптер работать с Node.js 20+",
-        "pt": "IMPORTANTE: Node.js 16+ é obrigado a executar esta versão!\nAtualizar dependências para fazer o trabalho do adaptador com Node.js 20+",
-        "nl": "Neede, 16 + moet deze versie leiden!\nUpdate afhankelijkheid om adapter te laten werken met Node",
-        "fr": "IMPORTANT: Node.js 16+ est nécessaire pour exécuter cette version!\nMettre à jour les dépendances pour faire fonctionner l'adaptateur avec Node.js 20+",
-        "it": "IMPORTANTE: Node.js 16+ è necessario eseguire questa versione!\nAggiornare le dipendenze per rendere il lavoro adattatore con Node.js 20+",
-        "es": "IMPORTANTE: Node.js 16+ es necesario para ejecutar esta versión!\nActualizar las dependencias para hacer que el adaptador funcione con Node.js 20+",
-        "pl": "IMPORTANT: Nodejs 16+ jest zobowiązany do uruchomienia tej wersji!\nW zależności od użytkowania pracy adapterowej Nodejs 20+",
-        "uk": "ВАЖЛИВО: Node.js 16+ потрібно запустити цю версію!\nОновлення залежності, щоб зробити роботу адаптера з Node.js 20+",
-        "zh-cn": "IMPORTANT:Nodejs 16+必须使用这个版本!\n适应工作的最新依赖性 20+"
       }
     },
     "titleLang": {
