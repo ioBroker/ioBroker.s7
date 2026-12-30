@@ -69,6 +69,7 @@ More description could be found [here](https://github.com/ioBroker/ioBroker.s7/b
 ### **WORK IN PROGRESS**
 * (GermanBluefox) The TSV import resolves the room names to the room IDs and reports unknown rooms (#591)
 * (GermanBluefox) Existing room assignments are kept at the adapter start if no room is set in the instance settings (#591)
+* (@TMHEINE) Fixed race condition in send buffer: values written during a running write were lost (#576)
 
 ### 3.0.4 (2026-12-29)
 * (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
