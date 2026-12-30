@@ -30,6 +30,7 @@ import {
 import TsvDialog from './TsvDialog';
 import DeleteAllDialog from './DeleteAllDialog';
 import DeleteDialog from './DeleteDialog';
+import { resolveRoomId } from './resolveRoomId';
 import type { DBEntry } from '../types';
 
 const styles: Record<string, any> = {
@@ -111,12 +112,14 @@ function DataCell(props: DataCellProps): React.JSX.Element {
             </Tooltip>
         );
     } else if (field.type === 'rooms') {
+        // older TSV imports stored the name of the room instead of the ID
+        const room = resolveRoomId(props.rooms, item[field.name] as string) || (item[field.name] as string);
         if (!editMode) {
             result = (
                 <TextWithIcon
                     lang={I18n.getLanguage()}
                     list={props.rooms}
-                    value={item[field.name] as string}
+                    value={room}
                     themeType={props.themeType}
                 />
             );
@@ -127,7 +130,7 @@ function DataCell(props: DataCellProps): React.JSX.Element {
                     t={I18n.t}
                     list={props.rooms}
                     allowNone
-                    value={item[field.name] as string}
+                    value={room}
                     dense
                     themeType={props.themeType}
                     inputProps={{ ref, style: styles.tableSelect }}
@@ -470,6 +473,7 @@ export default function RegisterTable(props: RegisterTableProps): React.JSX.Elem
                     }}
                     onClose={() => setTsvDialogOpen(false)}
                     data={props.data}
+                    rooms={props.rooms}
                     fields={props.fields}
                 />
             ) : null}

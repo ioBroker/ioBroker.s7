@@ -11,7 +11,7 @@ import { S7Client } from 'node-snap7';
 import type * as IconvLite from 'iconv-lite' with { 'resolution-mode': 'import' };
 
 import { formatError, formatSysError } from './lib/errorCodes';
-import { convertS7type, getByteSize, isDST, isTrue, normalizeName, sortByAddress } from './lib/tools';
+import { convertS7type, getByteSize, isDST, isTrue, normalizeName, resolveEnumId, sortByAddress } from './lib/tools';
 import {
     S7Error,
     type DBEntry,
@@ -448,11 +448,30 @@ export class S7Adapter extends Adapter {
         }
     }
 
-    /** Ensure that `id` is a member of `newEnumName` and of no other enum of this group */
+    /**
+     * Ensure that `id` is a member of `newEnumName` and of no other enum of this group.
+     * If `newEnumName` is empty, unknown or ambiguous, the existing assignments stay untouched
+     *
+     * @param enumGroup name of the group, e.g. `rooms`
+     * @param id full ID of the state
+     * @param newEnumName the configured enum: ID or name
+     */
     private async syncEnums(enumGroup: string, id: string, newEnumName: string | undefined): Promise<void> {
+        if (!newEnumName?.trim()) {
+            return;
+        }
+
         if (!this.enumCache[enumGroup]) {
             const result = await this.getEnumAsync(enumGroup);
             this.enumCache[enumGroup] = result.result || {};
+        }
+
+        const newEnumId = resolveEnumId(this.enumCache[enumGroup], enumGroup, newEnumName);
+        if (!newEnumId) {
+            this.log.warn(
+                `Cannot assign ${id} to "${newEnumName}": not found or not unique in enum.${enumGroup}. Existing assignments stay unchanged`,
+            );
+            return;
         }
 
         // try to find this id in enums
@@ -460,7 +479,7 @@ export class S7Adapter extends Adapter {
         for (const e of Object.keys(this.enumCache[enumGroup])) {
             const enumObj = this.enumCache[enumGroup][e];
             if (enumObj?.common?.members?.includes(id)) {
-                if (enumObj._id !== newEnumName) {
+                if (enumObj._id !== newEnumId) {
                     await this.removeFromEnum(enumObj._id, id);
                 } else {
                     found = true;
@@ -468,8 +487,8 @@ export class S7Adapter extends Adapter {
             }
         }
 
-        if (!found && newEnumName) {
-            await this.addToEnum(newEnumName, id);
+        if (!found) {
+            await this.addToEnum(newEnumId, id);
         }
     }
 

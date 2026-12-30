@@ -16,6 +16,7 @@ let serverStarted = false;
 
 const adapterShortName = setup.adapterName.substring(setup.adapterName.indexOf('.') + 1);
 const runningMode = require('../io-package.json').common.mode;
+const TEST_ROOM_ID = 'enum.rooms.s7_test_room';
 
 function checkConnectionOfAdapter(cb, counter) {
     counter ||= counter || 0;
@@ -52,6 +53,23 @@ function checkValueOfState(id, value, cb, counter) {
             setTimeout(() => {
                 checkValueOfState(id, value, cb, counter + 1);
             }, 500);
+        }
+    });
+}
+
+function checkMemberOfEnum(enumId, id, cb, counter) {
+    counter ||= 0;
+    if (counter > 20) {
+        cb(`${id} is not a member of ${enumId}`);
+        return;
+    }
+
+    objects.getObject(enumId, (err, obj) => {
+        if (err) console.error(err);
+        if (obj?.common?.members?.includes(id)) {
+            cb(null, obj);
+        } else {
+            setTimeout(() => checkMemberOfEnum(enumId, id, cb, counter + 1), 500);
         }
     });
 }
@@ -118,7 +136,7 @@ describe(`Test ${adapterShortName} adapter`, function () {
                     Length: '',
                     Unit: '',
                     Role: '',
-                    Room: '',
+                    Room: 'Test room', // name instead of ID, as stored by older TSV imports
                     poll: true,
                     RW: false,
                     WP: false,
@@ -173,7 +191,19 @@ describe(`Test ${adapterShortName} adapter`, function () {
                 (_objects, _states) => {
                     objects = _objects;
                     states = _states;
-                    _done();
+                    // The adapter process was just forked and reads the enums only after it is connected to the DB
+                    objects.setObject(
+                        TEST_ROOM_ID,
+                        {
+                            type: 'enum',
+                            common: {
+                                name: { en: 'Test room', de: 'Testraum' },
+                                members: [`${adapterShortName}.0.DBs.DB1.10`],
+                            },
+                            native: {},
+                        },
+                        err => _done(err || undefined),
+                    );
                 },
             );
         });
@@ -197,6 +227,17 @@ describe(`Test ${adapterShortName} adapter`, function () {
                 //??
             }
             setTimeout(done, 2000);
+        });
+    });
+
+    it(`Test ${adapterShortName} adapter: Sync rooms`, function (done) {
+        this.timeout(15000);
+        // DB1 12 is configured with the name of the room and must be added
+        checkMemberOfEnum(TEST_ROOM_ID, `${adapterShortName}.0.DBs.DB1.12`, (err, obj) => {
+            assert.ok(!err, err);
+            // DB1 10 has no room in the configuration and is processed before DB1 12: its assignment must be kept
+            assert.ok(obj.common.members.includes(`${adapterShortName}.0.DBs.DB1.10`), 'Existing room was removed');
+            done();
         });
     });
 
