@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { ThemeProvider, StyledEngineProvider } from '@mui/material/styles';
 
 import { AppBar, Tabs, Tab, Paper, Typography, CssBaseline, Box } from '@mui/material';

@@ -1,4 +1,5 @@
-import React, { Component, useCallback } from 'react';
+import type React from 'react';
+import { Component, useCallback } from 'react';
 import { type DropEvent, type FileRejection, useDropzone } from 'react-dropzone';
 
 import {
