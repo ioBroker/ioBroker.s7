@@ -82,3 +82,43 @@ export function isTrue(value: boolean | string | number | undefined): boolean {
 export function normalizeName(name: string | undefined): string {
     return (name || '').replace(/[.\s]+/g, '_');
 }
+
+/**
+ * Find the ID of the enum by its full ID, ID without `enum.<group>.`, name (in any language) or last part of the ID.
+ * The GUI uses the same rules in `resolveRoomId` (src-admin/src/Components/resolveRoomId.ts)
+ *
+ * @param enums all known enums of this group
+ * @param enumGroup name of the group, e.g. `rooms`
+ * @param value the configured value
+ * @returns full ID, empty string if the value is empty or null if the enum is unknown or ambiguous
+ */
+export function resolveEnumId(
+    enums: Record<string, ioBroker.EnumObject>,
+    enumGroup: string,
+    value: string | undefined,
+): string | null {
+    const enumName = (value || '').trim();
+    if (!enumName) {
+        return '';
+    }
+
+    const rules: ((obj: ioBroker.EnumObject) => boolean)[] = [
+        obj => obj._id === enumName,
+        obj => obj._id === `enum.${enumGroup}.${enumName}`,
+        obj => {
+            const name = obj.common?.name;
+            return name && typeof name === 'object' ? Object.values(name).includes(enumName) : name === enumName;
+        },
+        obj => obj._id.split('.').pop() === enumName,
+    ];
+
+    const list = Object.values(enums).filter(obj => obj?._id);
+    for (const rule of rules) {
+        const found = list.filter(rule);
+        if (found.length) {
+            return found.length === 1 ? found[0]._id : null;
+        }
+    }
+
+    return null;
+}
