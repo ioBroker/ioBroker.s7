@@ -8,7 +8,7 @@
  */
 import { Adapter, type AdapterOptions } from '@iobroker/adapter-core';
 import { S7Client } from 'node-snap7';
-import { decode, encode } from 'iconv-lite';
+import type * as IconvLite from 'iconv-lite' with { 'resolution-mode': 'import' };
 
 import { formatError, formatSysError } from './lib/errorCodes';
 import { convertS7type, getByteSize, isDST, isTrue, normalizeName, sortByAddress } from './lib/tools';
@@ -24,7 +24,8 @@ import {
 } from './lib/types';
 
 const ADAPTER_NAME = 's7';
-const ENCODING = 'iso-8859-1';
+/** Real ISO-8859-1: one byte is one character. iconv-lite 1.x handles the name `iso-8859-1` as `windows-1252` */
+const ENCODING = 'binary';
 /** snap7 error code, which always requires a full reconnect */
 const ERROR_CODE_RECONNECT = 0xa006e;
 
@@ -40,6 +41,8 @@ interface AreaDefinition {
 
 export class S7Adapter extends Adapter {
     private s7client: S7Client | null = null;
+    /** iconv-lite is an ES module and is loaded in `main` */
+    private iconv!: typeof IconvLite;
     private isConnected: boolean | null = null;
     private nextPoll: ioBroker.Timeout | undefined;
     private reconTimer: ioBroker.Timeout | undefined;
@@ -227,6 +230,12 @@ export class S7Adapter extends Adapter {
         }
     }
 
+    /** Encode a string as ISO-8859-1. Characters, which do not exist there, are replaced by `?` */
+    private encodeString(value: string): Buffer {
+        // null is only returned if the handler cancels the encoding
+        return this.iconv.encode(value, ENCODING, { invalidCharHandler: char => '?'.repeat(char.length) }) as Buffer;
+    }
+
     /** Convert a value into the buffer, which will be written into the PLC */
     private encodeValue(type: S7Type, value: ioBroker.StateValue, length: number): Buffer | null {
         let val = value;
@@ -262,7 +271,7 @@ export class S7Adapter extends Adapter {
             }
             buf = Buffer.alloc(length);
             if (type === 'STRING' && typeof val === 'string') {
-                const encoded = encode(val, ENCODING);
+                const encoded = this.encodeString(val);
                 encoded.copy(buf, 0, 0, encoded.byteLength > length ? length : encoded.byteLength);
             } else {
                 const array = val as unknown as ArrayLike<number>;
@@ -282,7 +291,7 @@ export class S7Adapter extends Adapter {
             buf = Buffer.alloc(length + 2);
             buf[0] = length;
             if (typeof val === 'string') {
-                const encoded = encode(val, ENCODING);
+                const encoded = this.encodeString(val);
                 encoded.copy(buf, 2, 0, encoded.byteLength > length ? length : encoded.byteLength);
                 if (encoded.byteLength < length) {
                     // zero end
@@ -720,6 +729,8 @@ export class S7Adapter extends Adapter {
     // ---------------------------------------------------------------- main
 
     private async main(): Promise<void> {
+        this.iconv = await import('iconv-lite');
+
         this.parseParams();
 
         const oldObjects = await this.getForeignObjectsAsync(`${this.namespace}.*`);
@@ -925,7 +936,7 @@ export class S7Adapter extends Adapter {
             }
             const str = Buffer.allocUnsafe(len);
             buff.copy(str, 0, offsetByte, offsetByte + len);
-            val = decode(str, ENCODING);
+            val = this.iconv.decode(str, ENCODING);
         } else if (type === 'S7STRING') {
             let max = buff[offsetByte];
             len = buff[offsetByte + 1];
@@ -937,7 +948,7 @@ export class S7Adapter extends Adapter {
             }
             const str = Buffer.allocUnsafe(len);
             buff.copy(str, 0, offsetByte + 2, offsetByte + 2 + len);
-            val = decode(str, ENCODING);
+            val = this.iconv.decode(str, ENCODING);
         } else if (type === 'ARRAY') {
             const result = [];
             for (let i = 0; i < len; i++) {

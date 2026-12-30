@@ -47,7 +47,9 @@ jobs:
       fail-fast: false
       matrix:
         node-version: [22.x, 24.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # No macOS: GitHub often has no free runner for it. The jobs are then cancelled after hours of waiting
+        # and the release is not published
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       # The S7 test server listens on the ISO-TSAP port 102, which normally requires root rights.
@@ -56,7 +58,7 @@ jobs:
         if: startsWith(matrix.os, 'ubuntu')
         run: sudo sysctl -w net.ipv4.ip_unprivileged_port_start=102 || true
 
-      - uses: ioBroker/testing-action-adapter@v1.1.2
+      - uses: ioBroker/testing-action-adapter@v1.2.0
         with:
           install-command: 'npm i && cd src-admin && npm i -f'
           os: ${{ matrix.os }}
