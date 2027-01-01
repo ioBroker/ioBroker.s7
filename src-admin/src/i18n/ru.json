@@ -2,7 +2,7 @@
     "Add DB": "Добавить DB",
     "Address": "Адрес",
     "All entries will be deleted. Are you sure?": "Все элементы будут удалены. Вы уверенны?",
-    "Close": "Закрыть",
+    "Close": "Закрывать",
     "Delete all entries": "Удалить все элементы",
     "Description": "Описание",
     "Enable polling of data point": "Постоянный опрос переменной в каждом цикле",
