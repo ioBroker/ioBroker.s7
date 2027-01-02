@@ -66,7 +66,7 @@ More description could be found [here](https://github.com/ioBroker/ioBroker.s7/b
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.0.5 (2027-01-02)
 * (GermanBluefox) The TSV import resolves the room names to the room IDs and reports unknown rooms (#591)
 * (GermanBluefox) Existing room assignments are kept at the adapter start if no room is set in the instance settings (#591)
 * (@TMHEINE) Fixed race condition in send buffer: values written during a running write were lost (#576)
@@ -86,10 +86,6 @@ More description could be found [here](https://github.com/ioBroker/ioBroker.s7/b
 ### 3.0.0 (2026-08-04)
 * IMPORTANT: js-controller 5+ is required to install this version!
 * IMPORTANT: Migrated to TypeScript and Vite for GUI
-
-### 1.5.0 (2025-08-25)
-* (Apollon77) Dependency updates
-* (bluefox) GUI was moved to vite
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

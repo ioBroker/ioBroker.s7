@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "s7",
-    "version": "3.0.4",
+    "version": "3.0.5",
     "news": {
+      "3.0.5": {
+        "en": "The TSV import resolves the room names to the room IDs and reports unknown rooms\nExisting room assignments are kept at the adapter start if no room is set in the instance settings\nFixed race condition in send buffer: values written during a running write were lost",
+        "de": "Der TSV-Import löst die Raumnamen in Raum-IDs auf und meldet unbekannte Räume\nBestehende Raumzuordnungen bleiben beim Adapterstart erhalten, wenn in den Instanzeinstellungen kein Raum gesetzt ist\nFehler im Sendepuffer behoben: Werte, die während eines laufenden Schreibvorgangs geschrieben wurden, gingen verloren",
+        "ru": "Импорт TSV сопоставляет названия комнат с их ID и сообщает о неизвестных комнатах\nСуществующие привязки к комнатам сохраняются при запуске адаптера, если в настройках экземпляра комната не задана\nИсправлено состояние гонки в буфере отправки: значения, записанные во время выполняющейся записи, терялись",
+        "pt": "A importação TSV converte os nomes das divisões nos respetivos IDs e comunica divisões desconhecidas\nAs atribuições de divisões existentes são mantidas no arranque do adaptador se não houver nenhuma divisão definida nas configurações da instância\nCorrigida uma condição de corrida no buffer de envio: perdiam-se os valores escritos durante uma escrita em curso",
+        "nl": "De TSV-import zet de kamernamen om in kamer-ID's en meldt onbekende kamers\nBestaande kamertoewijzingen blijven bij het starten van de adapter behouden als er in de instantie-instellingen geen kamer is ingesteld\nRaceconditie in de verzendbuffer opgelost: waarden die tijdens een lopende schrijfactie werden geschreven, gingen verloren",
+        "fr": "L'importation TSV convertit les noms des pièces en ID de pièces et signale les pièces inconnues\nLes affectations de pièces existantes sont conservées au démarrage de l'adaptateur si aucune pièce n'est définie dans les paramètres de l'instance\nCorrection d'une situation de concurrence dans le tampon d'envoi : les valeurs écrites pendant une écriture en cours étaient perdues",
+        "it": "L'importazione TSV converte i nomi delle stanze negli ID delle stanze e segnala le stanze sconosciute\nLe assegnazioni delle stanze esistenti vengono mantenute all'avvio dell'adattatore se nelle impostazioni dell'istanza non è impostata alcuna stanza\nCorretta una race condition nel buffer di invio: i valori scritti durante una scrittura in corso andavano persi",
+        "es": "La importación TSV convierte los nombres de las habitaciones en sus ID e informa de las habitaciones desconocidas\nLas asignaciones de habitaciones existentes se conservan al iniciar el adaptador si no hay ninguna habitación definida en la configuración de la instancia\nCorregida una condición de carrera en el búfer de envío: se perdían los valores escritos durante una escritura en curso",
+        "pl": "Import TSV zamienia nazwy pomieszczeń na ich identyfikatory i zgłasza nieznane pomieszczenia\nIstniejące przypisania pomieszczeń są zachowywane przy starcie adaptera, jeśli w ustawieniach instancji nie ustawiono pomieszczenia\nNaprawiono wyścig w buforze wysyłania: wartości zapisywane podczas trwającego zapisu były tracone",
+        "uk": "Імпорт TSV зіставляє назви кімнат з їхніми ID і повідомляє про невідомі кімнати\nНаявні прив’язки до кімнат зберігаються під час запуску адаптера, якщо в налаштуваннях екземпляра кімнату не задано\nВиправлено стан гонитви в буфері надсилання: значення, записані під час поточного запису, втрачалися",
+        "zh-cn": "TSV 导入会将房间名称解析为房间 ID，并报告未知房间\n如果实例设置中未设置房间，则在适配器启动时保留现有的房间分配\n修复了发送缓冲区中的竞态条件：在写入过程中写入的值会丢失"
+      },
       "3.0.4": {
         "en": "Sentry no longer sends a session on every page load of the settings, only errors are reported\nThe selected tab in the settings is visible again with the modern light theme of admin",
         "de": "Sentry sendet nicht mehr bei jedem Laden der Einstellungen eine Sitzung, es werden nur noch Fehler gemeldet\nDer ausgewählte Reiter in den Einstellungen ist mit dem modernen hellen Design von admin wieder sichtbar",
@@ -80,19 +93,6 @@
         "pl": "Zapewnia, że adapter działa z node.js 22.x i 24.x\nAktualizacja pakietów GUI",
         "uk": "Забезпечує, що адаптер працює з node.js 22.x і 24.x\nОновлені пакети GUI",
         "zh-cn": "确保适配器与节点.js 22.x和24x工作\n更新的图形用户界面软件包"
-      },
-      "1.4.3": {
-        "en": "Fix REAL number parsing error",
-        "de": "Fehler bei REAL-Nummernkorrektur behoben",
-        "ru": "Исправление ошибки",
-        "pt": "Corrigir erro de análise de número real",
-        "nl": "Fix REAL number ontleden fout",
-        "fr": "Correction de l'erreur d'analyse du numéro REAL",
-        "it": "Risolvere l'errore di parsing del numero REAL",
-        "es": "Corrección número REAL pareando error",
-        "pl": "Naprawiono błąd przetwarzania numeru REAL",
-        "uk": "Виправлення помилки пароля",
-        "zh-cn": "修正真实数字解析错误"
       }
     },
     "titleLang": {
